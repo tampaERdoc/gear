@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gear list</title>
+<style>
+:root{--bg:#141210;--panel:#1e1b18;--line:#34302a;--text:#efe9df;--mute:#a59c8e;--accent:#d9a441;--chip:#2a2621}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Georgia,"Iowan Old Style","Times New Roman",serif}
+header{padding:48px 24px 20px;max-width:1180px;margin:0 auto}
+h1{font-size:clamp(2rem,5vw,3.2rem);margin:0 0 6px;letter-spacing:.01em;font-weight:600}
+.sub{color:var(--mute);margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:.95rem}
+nav{position:sticky;top:0;z-index:5;background:rgba(20,18,16,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1180px;margin:0 auto;padding:10px 24px;display:flex;gap:8px;overflow-x:auto}
+nav a{font:600 .8rem/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);text-decoration:none;padding:9px 12px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+nav a:hover,nav a:focus-visible{color:var(--text);border-color:var(--line);outline:none}
+main{max-width:1180px;margin:0 auto;padding:8px 24px 80px}
+section{padding-top:36px}
+h2{font:600 .85rem/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0;color:inherit;text-align:left;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;font:inherit;transition:transform .15s,border-color .15s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);border-color:var(--accent);outline:none}
+.ph{aspect-ratio:4/3;background:#0e0d0b;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.tall img{object-fit:contain}
+.ph .none{font:600 .72rem/1.3 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6d665b;padding:12px;text-align:center}
+.card .tx{padding:12px 14px 14px}
+.card .nm{font-size:1.02rem;line-height:1.3;margin:0 0 4px}
+.card .yr{font:500 .8rem/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--mute);margin:0}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:0;width:min(920px,94vw);max-height:92vh}
+dialog::backdrop{background:rgba(0,0,0,.72)}
+.dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);max-height:92vh}
+.dl .pics{background:#0e0d0b;overflow-y:auto;max-height:92vh}
+.dl .pics img{width:100%;display:block}
+.dl .pics .none{padding:60px 20px;text-align:center;color:#6d665b;font:600 .75rem system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.dl .info{padding:26px 28px 28px;overflow-y:auto;max-height:92vh}
+.dl h3{font-size:1.5rem;line-height:1.25;margin:0 30px 4px 0;font-weight:600}
+.dl .yr{color:var(--mute);font:500 .9rem system-ui,-apple-system,"Segoe UI",sans-serif;margin:0 0 18px}
+.paid{background:var(--chip);border-left:3px solid var(--accent);padding:10px 14px;border-radius:4px;margin:0 0 18px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.paid b{display:block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.rows{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:.92rem}
+.rows dt{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:14px}
+.rows dd{margin:3px 0 0}
+.x{position:absolute;top:10px;right:12px;background:var(--chip);border:1px solid var(--line);color:var(--text);width:34px;height:34px;border-radius:50%;font-size:1.1rem;cursor:pointer;z-index:2}
+.x:hover,.x:focus-visible{border-color:var(--accent);outline:none}
+footer{max-width:1180px;margin:0 auto;padding:0 24px 50px;color:var(--mute);font:.82rem system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (max-width:700px){.dl{grid-template-columns:1fr;overflow-y:auto}.dl .pics,.dl .info{max-height:none;overflow:visible}.dl .pics{max-height:46vh;overflow-y:auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}header{padding-top:32px}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Gear list</h1>
+  <p class="sub">Guitars, amps, pedals and recording gear. Select any item for details and purchase history.</p>
+</header>
+<nav><div class="in" id="nav"></div></nav>
+<main id="main"></main>
+<footer>Last updated December 20, 2026.</footer>
+<dialog id="dlg" aria-labelledby="dt">
+  <button class="x" id="close" aria-label="Close">&#x2715;</button>
+  <div class="dl"><div class="pics" id="dp"></div><div class="info"><h3 id="dt"></h3><p class="yr" id="dy"></p><div id="dpaid"></div><dl class="rows" id="dr"></dl></div></div>
+</dialog>
+<script>
+const GEAR=[
+{cat:"Guitars",items:[
+ {n:"Fender Custom Shop 1961 Telecaster, Lush Closet Classic",y:"Built 2018",img:["tele-cs","tele-cs-logo"],tall:1,paid:"$2,790.84 ($2,500 + $194.71 tax + $96.13 shipping)",d:[
+  ["Role","Main guitar"],
+  ["Finish","Faded Fire Mist Silver, lacquer"],
+  ["Built","Fender Custom Shop, Corona, California. Certificate of Authenticity dated March 29, 2018."],
+  ["Bought","Reverb, November 21, 2025. Delivered November 26, 2025."],
+  ["Body","Alder"],
+  ["Neck","Maple 60 Tele CC/Rel, 60's oval C profile, 4-bolt"],
+  ["Fretboard","Rosewood, 9.5\" radius, 21 frets, Sanko 0.575 fret wire, 1.650\" nut width"],
+  ["Hardware","Vintage Fender tuners, AM Vintage 59-64 string tree, '63 W/B/W nitro CC pickguard, vintage Tele output"],
+  ["Condition","All original, mint, a few small dings on the rear"],
+  ["Included","Ashtray cover, strap, picks and literature, all unopened"]]},
+ {n:"Gibson Les Paul Custom",y:"1986",img:["lespaul","lespaul-truss"],tall:1,paid:"Offered $4,500. Final price not on record.",d:[
+  ["Finish","Ebony"],
+  ["Pickups","Tim Shaw humbuckers"],
+  ["Bought","Jimmy's Vintage Guitars, December 2022"],
+  ["Details","Gold hardware, block inlays, bound body and headstock"],
+  ["Condition","Seller described it as completely original"]]},
+ {n:"Fender FSR Telecaster",y:"2013, made in Mexico",img:["tele-mex"],tall:1,paid:"Not on record",d:[
+  ["Finish","Butterscotch blonde, black pickguard"],
+  ["Neck","Maple neck and fretboard"],
+  ["Bought","Guitar Center Tampa, about October 2013, with the Line 6 Spider IV 30"]]},
+ {n:"Fender FA-135CE",y:"Bought 2018",img:["fa135ce"],tall:1,paid:"$192.59 ($179.99 + tax)",d:[
+  ["Type","Concert cutaway acoustic-electric"],
+  ["Finish","Natural, black pickguard"],
+  ["Made in","China"],
+  ["Bought","Guitar Center, January 6, 2018, Tampa store pickup"]]}
+]},
+{cat:"Amps and speakers",items:[
+ {n:"Fender Deluxe Reverb",y:"1967 or 1968, silverface",img:["deluxe"],paid:"About $2,650 ($2,500 + $150 shipping, before any tax). Listed at $2,795.",d:[
+  ["Bought","Willie's American Guitars, St. Paul, Minnesota, November 24, 2025. Arrived November 27, 2025."],
+  ["Year","Listed by the shop as both 1967 and 1968. The tube chart stamp inside the cabinet gives the exact date."],
+  ["Details","Aluminum drip edge trim, black panel lines, blue-label Fender speaker. Rear panel marked Fender Musical Instruments, Santa Ana, Calif."],
+  ["Model specs","22 watts, two 6V6 power tubes, one 12-inch speaker, Normal and Vibrato channels, spring reverb and tremolo"]]},
+ {n:"Marshall JCM 2000 DSL50 head",y:"1998",img:["jcm2000","jcm2000-rear"],paid:"$725 ($575 + $150 shipping)",d:[
+  ["Bought","Reverb, Mill Run Music, October 13, 2020"],
+  ["Made in","England"],
+  ["Power","50 watts, all tube"],
+  ["Tubes","2x EL34 power, 4x ECC83 preamp"],
+  ["Channels","Classic Gain (Clean/Crunch) and Ultra Gain (Lead 1/Lead 2)"],
+  ["Features","Reverb level per channel, Tone Shift, Deep switch, effects loop with level switch, 16 ohm and 4/8 ohm speaker outputs"],
+  ["Note","Early DSL heads are known for bias drift. Check the bias at the next retube."]]},
+ {n:"Marshall Origin412B cabinet",y:"Bought 2020",img:["origin412"],paid:"$399.99",d:[
+  ["Type","4x12 straight cabinet, 240 watts"],
+  ["Bought","Guitar Center, October 15, 2020"]]},
+ {n:"Line 6 Spider IV 30",y:"Bought about 2013",img:["spider"],tall:1,paid:"Not on record",d:[
+  ["Type","30 watt modeling combo"],
+  ["Bought","Guitar Center Tampa, about October 2013, with the FSR Telecaster"]]},
+ {n:"Positive Grid Spark GO",y:"Bought 2025",img:[],paid:"Not on record",d:[
+  ["Type","Portable practice amp"],
+  ["Bought","Amazon, delivered November 2025"]]},
+ {n:"Harbinger M200-BT PA",y:"Bought 2025",img:["harbinger"],tall:1,paid:"$429.99",d:[
+  ["Type","Portable PA with powered mixer and two speakers, Bluetooth"],
+  ["Bought","Guitar Center, June 25, 2025"]]}
+]},
+{cat:"Keyboard",items:[
+ {n:"Casio Privia PX-160",y:"",img:["px160"],paid:"Not on record",d:[
+  ["Type","88-key digital piano with stand and bench"],
+  ["Action","Full size keys, weighted hammer-like action, MIDI port"],
+  ["Bought","Guitar Center"]]}
+]},
+{cat:"Pedalboard",items:[
+ {n:"Pedalboard overview",y:"December 2026",img:["pedalboard"],paid:"",d:[
+  ["Top row","Boss MD-500, Fortin Zuul+, Boss TU-3"],
+  ["Bottom row","Mr. Black Bloodmoon, Boss DD-3, Dunlop DVP5 Volume (X) 8, Boss DS-2, Xotic Super Sweet"],
+  ["Off the board","Ibanez Tube Screamer Mini, Xotic SP Compressor"]]},
+ {n:"Boss MD-500",y:"Modulation",img:["md500"],paid:"$251.32 (used)",d:[
+  ["Bought","Guitar Center, April 18, 2025"],
+  ["Note","Replaced the first MD-500, which broke"]]},
+ {n:"Fortin Zuul+",y:"Noise gate",img:["zuul"],tall:1,paid:"$225.00",d:[
+  ["Bought","Fortin Amps, April 2025"]]},
+ {n:"Boss TU-3",y:"Chromatic tuner",img:["tu3"],tall:1,paid:"Not on record",d:[]},
+ {n:"Mr. Black Bloodmoon",y:"Reverb",img:["bloodmoon"],tall:1,paid:"$149.73",d:[
+  ["Bought","Reverb, Chip's Gear Outlet, April 18, 2025"]]},
+ {n:"Boss DD-3",y:"Digital delay",img:["dd3"],tall:1,paid:"$101.99 ($89.99 + $12 shipping, used)",d:[
+  ["Bought","Reverb, Guitar Gems & More, December 4, 2020"]]},
+ {n:"Dunlop DVP5 Volume (X) 8",y:"Volume pedal",img:["dvp5"],tall:1,paid:"$149.99",d:[
+  ["Bought","Guitar Center, November 30, 2025"],
+  ["Note","Replaced the older Volume (X), which crackles"]]},
+ {n:"Boss DS-2",y:"Turbo Distortion",img:["ds2"],tall:1,paid:"$118.24 ($109.99 + tax)",d:[
+  ["Bought","Reverb, Focus Pro Audio, December 20, 2025"]]},
+ {n:"Xotic Super Sweet",y:"Booster",img:["supersweet"],tall:1,paid:"$86.25 (used)",d:[
+  ["Bought","Guitar Center, April 18, 2025"]]}
+]},
+{cat:"Pedals off the board",items:[
+ {n:"Ibanez Tube Screamer Mini",y:"Overdrive",img:["tsmini"],tall:1,paid:"Not on record",d:[]},
+ {n:"Xotic SP Compressor",y:"Compressor",img:["spcomp"],tall:1,paid:"$156.44",d:[
+  ["Bought","Amazon, December 2023"]]},
+ {n:"TC Electronic Ditto Looper",y:"Looper",img:[],paid:"$99.99",d:[
+  ["Bought","Guitar Center, December 13, 2018"]]},
+ {n:"Dunlop Volume (X), older one",y:"Spare",img:[],paid:"$86.25 (used)",d:[
+  ["Bought","Guitar Center, April 18, 2025"],
+  ["Status","Crackles. Kept as a spare, possibly for use as an expression pedal for modulation."]]},
+ {n:"Boss MD-500, first one",y:"Broken",img:[],paid:"$294.95",d:[
+  ["Bought","Reverb, Pitbull Audio, September 4, 2020"],
+  ["Status","Broke. Replaced in April 2025."]]}
+]},
+{cat:"Power supplies",items:[
+ {n:"Strymon Zuma R300",y:"",img:[],paid:"$214.00 ($199 + $15 shipping)",d:[
+  ["Bought","Reverb, Ray Mullin Music, September 20, 2020"]]},
+ {n:"Strymon Ojai",y:"",img:[],paid:"$134.65 (used)",d:[
+  ["Bought","Guitar Center, April 18, 2025"]]},
+ {n:"Truetone 1 Spot 9V",y:"",img:[],paid:"$19.99",d:[
+  ["Bought","Guitar Center, December 13, 2018"]]}
+]},
+{cat:"Recording and mics",items:[
+ {n:"Focusrite Scarlett 2i2",y:"Gen 3",img:[],paid:"$159.99",d:[
+  ["Type","USB audio interface"],
+  ["Bought","Guitar Center, October 22, 2020"]]},
+ {n:"IK Multimedia iRig 2",y:"",img:[],paid:"$39.99",d:[
+  ["Type","Guitar interface for phone and tablet"],
+  ["Bought","Guitar Center, January 3, 2018"]]},
+ {n:"Shure SM57",y:"",img:["sm57"],paid:"Not on record",d:[
+  ["Type","Dynamic instrument microphone"],
+  ["Use","Mic on the Marshall cabinet"]]}
+]},
+{cat:"Accessories",items:[
+ {n:"Fender FE1225 gig bag",y:"",img:[],paid:"$146.99",d:[
+  ["Bought","Guitar Center, November 30, 2025"]]},
+ {n:"Loxx strap locks",y:"Chrome",img:[],paid:"$19.99",d:[
+  ["Bought","Guitar Center, December 7, 2025"]]},
+ {n:"G7th capo",y:"",img:[],paid:"Not on record",d:[
+  ["Bought","Sweetwater"]]}
+]}
+];
+const main=document.getElementById('main'),nav=document.getElementById('nav'),dlg=document.getElementById('dlg');
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+GEAR.forEach((g,gi)=>{
+  const id='s'+gi,a=el('a',null,g.cat);a.href='#'+id;nav.appendChild(a);
+  const s=el('section');s.id=id;s.appendChild(el('h2',null,g.cat));
+  const grid=el('div','grid');
+  g.items.forEach(it=>{
+    const b=el('button','card');b.type='button';
+    const ph=el('div','ph'+(it.tall?' tall':''));
+    if(it.img.length){const i=el('img');i.src='img/'+it.img[0]+'.jpg';i.alt=it.n;i.loading='lazy';ph.appendChild(i)}
+    else ph.appendChild(el('div','none','No photo yet'));
+    const tx=el('div','tx');tx.appendChild(el('p','nm',it.n));if(it.y)tx.appendChild(el('p','yr',it.y));
+    b.append(ph,tx);b.addEventListener('click',()=>show(it));grid.appendChild(b);
+  });
+  s.appendChild(grid);main.appendChild(s);
+});
+function show(it){
+  document.getElementById('dt').textContent=it.n;
+  document.getElementById('dy').textContent=it.y||'';
+  const dp=document.getElementById('dp');dp.replaceChildren();
+  if(it.img.length)it.img.forEach(n=>{const i=el('img');i.src='img/'+n+'.jpg';i.alt=it.n;dp.appendChild(i)});
+  else dp.appendChild(el('div','none','No photo yet'));
+  const pd=document.getElementById('dpaid');pd.replaceChildren();
+  if(it.paid){const p=el('div','paid');p.appendChild(el('b',null,'What I paid'));p.appendChild(document.createTextNode(it.paid));pd.appendChild(p)}
+  const dr=document.getElementById('dr');dr.replaceChildren();
+  it.d.forEach(([k,v])=>{dr.appendChild(el('dt',null,k));dr.appendChild(el('dd',null,v))});
+  dlg.showModal();dlg.querySelector('.info').scrollTop=0;
+}
+document.getElementById('close').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+</script>
+</body>
+</html>
