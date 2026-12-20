@@ -64,6 +64,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 24px 50px;color:var(--mute);font
   <div class="dl"><div class="pics" id="dp"></div><div class="info"><h3 id="dt"></h3><p class="yr" id="dy"></p><div id="dpaid"></div><dl class="rows" id="dr"></dl></div></div>
 </dialog>
 <script>
+const src=n=>/^https?:/.test(n)?n:'img/'+n+'.jpg';
 const GEAR=[
 {cat:"Guitars",items:[
  {n:"Fender Custom Shop 1961 Telecaster, Lush Closet Classic",y:"Built 2018",img:["tele-cs","tele-cs-logo"],tall:1,paid:"$2,790.84 ($2,500 + $194.71 tax + $96.13 shipping)",d:[
@@ -113,7 +114,7 @@ const GEAR=[
  {n:"Line 6 Spider IV 30",y:"Bought about 2013",img:["spider"],tall:1,paid:"Not on record",d:[
   ["Type","30 watt modeling combo"],
   ["Bought","Guitar Center Tampa, about October 2013, with the FSR Telecaster"]]},
- {n:"Positive Grid Spark GO",y:"Bought 2025",img:[],paid:"Not on record",d:[
+ {n:"Positive Grid Spark GO",y:"Bought 2025",img:["https://cdn.shopify.com/s/files/1/1094/6716/files/SparkGo111.jpg?v=1683531206"],stock:1,paid:"Not on record",d:[
   ["Type","Portable practice amp"],
   ["Bought","Amazon, delivered November 2025"]]},
  {n:"Harbinger M200-BT PA",y:"Bought 2025",img:["harbinger"],tall:1,paid:"$429.99",d:[
@@ -153,28 +154,28 @@ const GEAR=[
  {n:"Ibanez Tube Screamer Mini",y:"Overdrive",img:["tsmini"],tall:1,paid:"Not on record",d:[]},
  {n:"Xotic SP Compressor",y:"Compressor",img:["spcomp"],tall:1,paid:"$156.44",d:[
   ["Bought","Amazon, December 2023"]]},
- {n:"TC Electronic Ditto Looper",y:"Looper",img:[],paid:"$99.99",d:[
+ {n:"TC Electronic Ditto Looper",y:"Looper",img:["https://www.thomann.de/thumb/opengraph/pics/prod/496580.jpg"],stock:1,paid:"$99.99",d:[
   ["Bought","Guitar Center, December 13, 2018"]]},
  {n:"Dunlop Volume (X), older one",y:"Spare",img:[],paid:"$86.25 (used)",d:[
   ["Bought","Guitar Center, April 18, 2025"],
   ["Status","Crackles. Kept as a spare, possibly for use as an expression pedal for modulation."]]},
- {n:"Boss MD-500, first one",y:"Broken",img:[],paid:"$294.95",d:[
+ {n:"Boss MD-500, first one",y:"Broken",img:["md500"],stock:1,paid:"$294.95",d:[
   ["Bought","Reverb, Pitbull Audio, September 4, 2020"],
   ["Status","Broke. Replaced in April 2025."]]}
 ]},
 {cat:"Power supplies",items:[
- {n:"Strymon Zuma R300",y:"",img:[],paid:"$214.00 ($199 + $15 shipping)",d:[
+ {n:"Strymon Zuma R300",y:"",img:["https://www.strymon.net/wp-content/uploads/2017/09/zumar300_topdown_grad_1600.jpg"],stock:1,paid:"$214.00 ($199 + $15 shipping)",d:[
   ["Bought","Reverb, Ray Mullin Music, September 20, 2020"]]},
- {n:"Strymon Ojai",y:"",img:[],paid:"$134.65 (used)",d:[
+ {n:"Strymon Ojai",y:"",img:["https://www.strymon.net/wp-content/uploads/2017/09/ojai_topdown_grad_1600.jpg"],stock:1,paid:"$134.65 (used)",d:[
   ["Bought","Guitar Center, April 18, 2025"]]},
  {n:"Truetone 1 Spot 9V",y:"",img:[],paid:"$19.99",d:[
   ["Bought","Guitar Center, December 13, 2018"]]}
 ]},
 {cat:"Recording and mics",items:[
- {n:"Focusrite Scarlett 2i2",y:"Gen 3",img:[],paid:"$159.99",d:[
+ {n:"Focusrite Scarlett 2i2",y:"Gen 3",img:["https://cdn11.bigcommerce.com/s-7exlzlf13h/products/114/images/405/Scarlett_2i2_-_Lead_Image_-_2400_x_2400__75987.1675700678.386.513.png?c=3"],stock:1,paid:"$159.99",d:[
   ["Type","USB audio interface"],
   ["Bought","Guitar Center, October 22, 2020"]]},
- {n:"IK Multimedia iRig 2",y:"",img:[],paid:"$39.99",d:[
+ {n:"IK Multimedia iRig 2",y:"",img:["https://www.thomann.de/thumb/opengraph/pics/prod/357477.jpg"],stock:1,paid:"$39.99",d:[
   ["Type","Guitar interface for phone and tablet"],
   ["Bought","Guitar Center, January 3, 2018"]]},
  {n:"Shure SM57",y:"",img:["sm57"],paid:"Not on record",d:[
@@ -199,7 +200,7 @@ GEAR.forEach((g,gi)=>{
   g.items.forEach(it=>{
     const b=el('button','card');b.type='button';
     const ph=el('div','ph'+(it.tall?' tall':''));
-    if(it.img.length){const i=el('img');i.src='img/'+it.img[0]+'.jpg';i.alt=it.n;i.loading='lazy';ph.appendChild(i)}
+    if(it.img.length){const i=el('img');i.src=src(it.img[0]);i.alt=it.n;i.loading='lazy';ph.appendChild(i)}
     else ph.appendChild(el('div','none','No photo yet'));
     const tx=el('div','tx');tx.appendChild(el('p','nm',it.n));if(it.y)tx.appendChild(el('p','yr',it.y));
     b.append(ph,tx);b.addEventListener('click',()=>show(it));grid.appendChild(b);
@@ -210,11 +211,12 @@ function show(it){
   document.getElementById('dt').textContent=it.n;
   document.getElementById('dy').textContent=it.y||'';
   const dp=document.getElementById('dp');dp.replaceChildren();
-  if(it.img.length)it.img.forEach(n=>{const i=el('img');i.src='img/'+n+'.jpg';i.alt=it.n;dp.appendChild(i)});
+  if(it.img.length)it.img.forEach(n=>{const i=el('img');i.src=src(n);i.alt=it.n;dp.appendChild(i)});
   else dp.appendChild(el('div','none','No photo yet'));
   const pd=document.getElementById('dpaid');pd.replaceChildren();
   if(it.paid){const p=el('div','paid');p.appendChild(el('b',null,'What I paid'));p.appendChild(document.createTextNode(it.paid));pd.appendChild(p)}
   const dr=document.getElementById('dr');dr.replaceChildren();
+  if(it.stock){dr.appendChild(el('dt',null,'Photo'));dr.appendChild(el('dd',null,'Stock photo of this model, not mine'))}
   it.d.forEach(([k,v])=>{dr.appendChild(el('dt',null,k));dr.appendChild(el('dd',null,v))});
   dlg.showModal();dlg.querySelector('.info').scrollTop=0;
 }
